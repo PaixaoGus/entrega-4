@@ -1,0 +1,19 @@
+=== ENTREGA 2: DEMONSTRAÇÃO DE HASH E AUTENTICAÇÃO SEGURA ===
+
+[1] Cadastrando usuários no sistema...
+✓ Usuários cadastrados com sucesso!
+
+[2] Evidência do Armazenamento Protegido:
+ - Algoritmo utilizado: scrypt.
+ - Salt aleatório individual para cada usuário.
+ - Hash derivado de 256 bits.
+ - Dados sensíveis não são exibidos no terminal.
+
+[3] Teste de Autenticação (Senha Correta):
+✓ Autenticação BEM-SUCEDIDA! Credenciais válidas.
+
+[4] Teste de Autenticação (Senha Incorreta):
+✓ Rejeição CORRETA! Senha incorreta bloqueada pelo sistema.
+
+[5] Teste de Autenticação (Usuário Inexistente):
+✓ Rejeição CORRETA! Usuário não encontrado no sistema.

@@ -1,0 +1,15 @@
+test_cadastro_autenticacao_sucesso (test_auth.TestAuthService.test_cadastro_autenticacao_sucesso)
+Caso de Sucesso: Cadastra usuário e autentica com a senha correta. ... ok
+test_falha_senha_incorreta (test_auth.TestAuthService.test_falha_senha_incorreta)
+Caso de Falha: Tentativa de login com senha incorreta deve ser rejeitada. ... ok
+test_falha_usuario_inexistente (test_auth.TestAuthService.test_falha_usuario_inexistente)
+Caso de Falha: Tentativa de login com usuário não cadastrado deve falhar. ... ok
+test_inadequacao_sha256_puro (test_auth.TestAuthService.test_inadequacao_sha256_puro)
+Fundamentação Teórica: Demonstra por que SHA-256 isolado sem KDF/salt é inadequado. ... ok
+test_unicidade_salts_e_hashes (test_auth.TestAuthService.test_unicidade_salts_e_hashes)
+Garantia de Segurança: Duas contas cadastradas com a MESMA SENHA ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.742s
+
+OK

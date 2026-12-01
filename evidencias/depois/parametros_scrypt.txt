@@ -1,0 +1,10 @@
+﻿
+auth_service.py:31:        - r=8: Tamanho do bloco
+auth_service.py:32:        - p=1: Paralelização
+auth_service.py:33:        - length=32: Tamanho do hash (256 bits)
+auth_service.py:37:            length=32,
+auth_service.py:38:            n=2**17,
+auth_service.py:39:            r=8,
+auth_service.py:40:            p=1
+
+

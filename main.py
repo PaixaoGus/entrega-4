@@ -10,11 +10,11 @@ def demonstrar_autenticacao_segura():
     auth.cadastrar_usuario("gustavo", "SegurancaInovacao!88")
     print("✓ Usuários cadastrados com sucesso!")
 
-    print("\n[2] Evidência do Armazenamento Protegido (Salt + Hash):")
-    reg_eduardo = auth.obter_registro_protegido("eduardo")
-    print(f" - Usuário: {reg_eduardo['username']}")
-    print(f" - Salt (Hex 16 bytes): {reg_eduardo['salt_hex']}")
-    print(f" - Hash Derivado (scrypt 256 bits): {reg_eduardo['hash_hex']}")
+    print("\n[2] Evidência do Armazenamento Protegido:")
+    print(" - Algoritmo utilizado: scrypt.")
+    print(" - Salt aleatório individual para cada usuário.")
+    print(" - Hash derivado de 256 bits.")
+    print(" - Dados sensíveis não são exibidos no terminal.")
 
     print("\n[3] Teste de Autenticação (Senha Correta):")
     sucesso = auth.autenticar_usuario("eduardo", "SenhaForte@2026")

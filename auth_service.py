@@ -24,20 +24,22 @@ class AuthService:
     @classmethod
     def derivar_hash_senha(cls, senha: str, salt: bytes) -> bytes:
         """
-        Deriva o hash da senha utilizando scrypt (OWASP ASVS 5.0 - Requisito 11.4.2).
-        Parâmetros de custo recomendados:
-        - n=16384 (2^14): Custo de memória/CPU
+        Deriva o hash da senha utilizando scrypt.
+
+        Parâmetros:
+        - n=131072 (2^17): Custo de memória e processamento
         - r=8: Tamanho do bloco
         - p=1: Paralelização
-        - length=32: Tamanho da chave derivada (256 bits)
+        - length=32: Tamanho do hash (256 bits)
         """
         kdf = Scrypt(
             salt=salt,
             length=32,
-            n=16384,
+            n=2**17,
             r=8,
             p=1
         )
+
         return kdf.derive(senha.encode('utf-8'))
 
     def cadastrar_usuario(self, username: str, senha: str) -> bool:
