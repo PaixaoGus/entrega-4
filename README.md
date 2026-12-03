@@ -1,125 +1,85 @@
-# Entrega 2 — Hash e Autenticação Segura
 
-Este repositório contém a implementação da **Entrega 2** do Projeto Integrador de Segurança da Informação (Universidade Tiradentes — UNIT).
+# Entrega 4 — Auditoria e Correção de Vulnerabilidades
 
-## Escopo do Projeto
+Projeto desenvolvido para a disciplina de Segurança da Informação da Universidade Tiradentes (UNIT).
 
-O objetivo desta entrega é implementar um mecanismo seguro de **cadastramento e autenticação de usuários**, eliminando o armazenamento de senhas em texto puro ou o uso de hashes vulneráveis (como SHA-256 simples).
+## 1. Objetivo
 
-### Tecnologias e Algoritmos
+Realizar uma auditoria de segurança em uma aplicação Python de cadastro e autenticação de usuários, identificando pontos que poderiam comprometer a proteção das senhas e dos dados utilizados no processo de autenticação.
 
-* **Linguagem:** Python 3.12+
-* **Módulo de Segurança:** `auth_service.py`
-* **Algoritmo KDF:** `scrypt` (OWASP ASVS 5.0 — Requisito 11.4.2) / `cryptography`
-* **Tamanho do Salt:** 16 bytes (128 bits) aleatórios gerados via CSPRNG (`os.urandom`)
-* **Comparação Segura:** `hmac.compare_digest` para prevenção de *Timing Attacks*.
-* **Suíte de Testes:** `unittest` / `pytest`
+A atividade contempla análise de código, auditoria de dependências, revisão dos mecanismos criptográficos, correção de problemas identificados e execução de testes após as alterações.
 
----
+## 2. Tecnologias e Ferramentas
 
-## Estrutura do Repositório
+- **Linguagem:** Python 3.14.7
+- **Criptografia:** biblioteca `cryptography`
+- **Derivação de senhas:** scrypt
+- **Comparação de hashes:** `hmac.compare_digest`
+- **Testes automatizados:** unittest
+- **Análise estática:** Bandit
+- **Auditoria de dependências:** pip-audit
 
-```
-entrega2/
-├── .gitignore          # Filtro de arquivos locais (.venv, __pycache__, .pytest_cache)
-├── requirements.txt    # Dependências externas (cryptography, argon2-cffi)
-├── auth_service.py     # Serviço central de cadastro, geração de salt/hash e login
-├── main.py             # Script de demonstração funcional
-├── test_auth.py        # Suíte de testes automatizados de segurança
-└── README.md           # Documentação técnica do repositório
-```
+## 3. Achados e Correções
 
----
+Durante a auditoria, foram identificados dois pontos que receberam correções:
 
-## Como Executar
+### 3.1. Atualização dos parâmetros do scrypt
 
-### 1. Criar e Ativar o Ambiente Virtual (`.venv`)
+Os parâmetros anteriores utilizavam N=2^14. Foi realizada a atualização para N=2^17, mantendo r=8 e p=1, aumentando o custo computacional da derivação das senhas.
 
-**No Windows (PowerShell):**
+### 3.2. Exposição de dados no terminal
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+A demonstração anteriormente apresentava os valores de salt e hash no terminal. Essa exibição foi removida para evitar a exposição desnecessária dos verificadores de senha.
 
-**No Linux:**
+## 4. Resultados das Verificações
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+- **unittest:** cinco testes automatizados aprovados.
+- **Bandit:** nenhum problema identificado na análise registrada.
+- **pip-audit:** nenhuma vulnerabilidade conhecida encontrada nas dependências analisadas.
+- **Demonstração:** autenticação válida, rejeição de senha incorreta e rejeição de usuário inexistente verificadas.
 
-**No macOS (recomendado — com `uv`):**
+## 5. Estrutura dos Arquivos
 
-O `python3` que acompanha o macOS é apenas um atalho que aciona o `xcode-select`. Se as *Command Line Tools* não estiverem instaladas, o comando falha com:
-
-```
-xcode-select: note: No developer tools were found, requesting install.
-```
-
-Nesse caso, use o [`uv`](https://docs.astral.sh/uv/), que dispensa as ferramentas da Apple:
-
-```bash
-# Instalar o uv (se ainda não tiver)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Criar e ativar o ambiente virtual
-uv venv .venv
-source .venv/bin/activate
+```text
+entrega-2/
+├── auth_service.py
+├── main.py
+├── test_auth.py
+├── teste_scrypt.py
+├── requirements.txt
+├── documentacao/
+│   └── correcoes_entrega2.md
+└── evidencias/
+    ├── antes/
+    │   ├── auth_service_original.py
+    │   └── main_original.py
+    └── depois/
+        ├── bandit_final.txt
+        ├── demonstracao_main.txt
+        ├── parametros_scrypt.txt
+        ├── pip_audit_final.txt
+        └── testes_finais.txt
 ```
 
-**No macOS (alternativa — com `python3` do sistema):**
+## 6. Referências de Segurança
 
-```bash
-# Instalar as Command Line Tools (necessário uma única vez)
-xcode-select --install
+A análise utiliza como referências:
 
-# Criar e ativar o ambiente virtual
-python3 -m venv .venv
-source .venv/bin/activate
-```
+- OWASP Top 10:2025.
+- OWASP Application Security Verification Standard (ASVS) 5.0.
+- OWASP Password Storage Cheat Sheet.
+- ISO/IEC 27002:2022.
 
-> Se a instalação das *Command Line Tools* falhar com a mensagem
-> *"Não foi possível instalar o software porque no momento esse item não está disponível no servidor de Atualização de Software"*,
-> baixe o pacote manualmente em [developer.apple.com/download/all](https://developer.apple.com/download/all/)
-> (procure por "Command Line Tools for Xcode") ou utilize o `uv` como descrito acima.
+As correspondências entre os achados e os controles de segurança estão detalhadas no relatório técnico.
 
-### 2. Instalar Dependências
+## 7. Relatório Técnico
 
-**Com `pip` (ambiente virtual ativado):**
+O relatório completo da auditoria, incluindo os achados, classificação de riscos, referências, correções e resultados dos retestes, está disponível em:
 
-```bash
-pip install -r requirements.txt
-```
+`documentacao/correcoes_entrega2.md`
 
-**Com `uv`:**
+As evidências das análises anteriores e posteriores às correções estão organizadas na pasta `evidencias/`.
 
-```bash
-uv pip install -r requirements.txt
-```
+## 8. Limitações
 
-### 3. Executar a Demonstração Funcional
-
-```bash
-python main.py
-# ou, com uv (sem precisar ativar o ambiente)
-uv run python main.py
-```
-
-### 4. Executar os Testes Automatizados
-
-```bash
-python -m unittest test_auth.py -v
-# ou
-pytest -v
-# ou, com uv
-uv run python -m unittest test_auth.py -v
-```
-
----
-
-## Alinhamento com Padrões e Normas
-
-* **OWASP Top 10:2025:** Categoria **A07 (Falhas de Autenticação)** e **A04 (Falhas Criptográficas)**.
-* **OWASP ASVS 5.0:** Requisitos **11.4.1 (L1)**, **11.4.2 (L2 - KDF lenta com Salt)**, **6.2.1 (L1)** e **6.2.12 (L2)**.
-* **ISO/IEC 27002:2022:** Controles **5.17 (Informação de autenticação)** e **8.5 (Autenticação segura)**.
+A aplicação utiliza uma base de dados simulada em memória e possui finalidade acadêmica. Portanto, os resultados apresentados não representam uma certificação de segurança nem garantem que a aplicação esteja pronta para utilização em produção.
