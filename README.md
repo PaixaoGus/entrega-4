@@ -41,7 +41,7 @@ A demonstração anteriormente apresentava os valores de salt e hash no terminal
 ## 5. Estrutura dos Arquivos
 
 ```text
-entrega-2/
+entrega-4/
 ├── auth_service.py
 ├── main.py
 ├── test_auth.py
