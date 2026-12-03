@@ -61,8 +61,8 @@ A configuração passou a seguir a recomendação da OWASP para utilização do 
 
 - Execução dos cinco testes automatizados.
 - Resultado: cinco testes aprovados.
-- Evidência: `evidencias/depois/parametros_scrypt.txt`.
-- Evidência dos testes: `evidencias/depois/testes_finais.txt`.
+- Evidência: `code .\evidencias\depois\parametros_scrypt.txt`
+- Evidência dos testes: `Get-Content .\evidencias\depois\testes_finais.txt`.
 
 ### 3.2 Achado 2 — Exposição desnecessária de salt e hash no terminal
 
@@ -89,7 +89,7 @@ O arquivo main.py foi alterado para não apresentar os valores do salt e do hash
 - Execução do programa principal.
 - Verificação da saída apresentada no terminal.
 - Confirmação de que os valores do salt e do hash não são exibidos.
-- Evidência: `evidencias/depois/demonstracao_main.txt`.
+- Evidência: `code .\evidencias\depois\demonstracao_main.txt`.
 
 ## 4. Matriz de achados, riscos e correções
 
@@ -112,7 +112,7 @@ Foram executados cinco testes:
 
 **Resultado:** cinco testes aprovados.
 
-Evidência: `evidencias/depois/testes_finais.txt`.
+Evidência: `notepad .\evidencias\depois\testes_finais.txt`.
 
 Observação: o quinto teste demonstra a propriedade determinística do SHA-256, mas não constitui, isoladamente, um teste de desempenho ou uma simulação de ataque de força bruta.
 
@@ -130,7 +130,7 @@ Resultado:
 - Severidade baixa: 0.
 - Total de linhas analisadas: 359.
 
-Evidência: `evidencias/depois/bandit_final.txt`.
+Evidência: `python -m bandit -r . -x .venv,venv,tests`.
 
 ### 5.3 Auditoria de dependências — pip-audit
 
@@ -144,7 +144,7 @@ Resultado:
 
 Não foram identificadas vulnerabilidades conhecidas nas dependências analisadas.
 
-Evidência: `evidencias/depois/pip_audit_final.txt`.
+Evidência: `Get-Content .\evidencias\depois\pip_audit_final.txt`.
 
 ## 6. Limitações identificadas
 
